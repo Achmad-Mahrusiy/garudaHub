@@ -14,7 +14,7 @@ Butuh PHP 8.2+, Composer, dan MySQL/MariaDB (bawaan Laragon).
 composer install
 copy .env.example .env
 php artisan key:generate
-mysql -u root -e "CREATE DATABASE garuda_hub_laravel"
+mysql -u root -e "CREATE DATABASE garudaHub_laravel"
 php artisan migrate:fresh --seed
 php artisan serve
 ```
