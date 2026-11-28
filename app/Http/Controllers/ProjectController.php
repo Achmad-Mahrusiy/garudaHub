@@ -29,10 +29,12 @@ class ProjectController extends Controller
     /** READ (detail) */
     public function show(Request $request, Project $project): View
     {
-        $project->load([
-            'client',
-            'bids' => fn ($q) => $q->with('developer')->orderByDesc('is_winner')->orderBy('harga')->orderBy('id'),
-        ]);
+    $project->load([
+        'client',
+        'rating',
+        'bids' => fn ($q) => $q->with(['developer' => fn ($d) => $d->withAvg('ratingsReceived', 'nilai')])
+            ->orderByDesc('is_winner')->orderBy('harga')->orderBy('id'),
+    ]);
 
         // Penawaran milik developer yang sedang login (dipakai di Tahap 9)
         $user = $request->user();
