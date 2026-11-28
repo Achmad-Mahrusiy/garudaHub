@@ -23,6 +23,11 @@ class User extends Authenticatable
 
     protected $hidden = ['password', 'remember_token'];
 
+    public function ratingsReceived(): HasMany
+    {
+        return $this->hasMany(Rating::class, 'developer_id');
+    }
+
     protected function casts(): array
     {
         return ['password' => 'hashed'];

@@ -48,6 +48,11 @@ class Project extends Model
         return $this->hasOne(Bid::class)->where('is_winner', true);
     }
 
+    public function rating(): HasOne
+    {
+        return $this->hasOne(Rating::class);
+    }
+
     /** Cari berdasarkan judul atau kategori */
     public function scopeSearch(Builder $query, ?string $term): Builder
     {
