@@ -44,9 +44,13 @@
                 @foreach ($project->bids as $bid)
                     <tr class="{{ $bid->is_winner ? 'winner' : '' }}">
                         <td>
+                            {{ $bid->developer->nama }}
                             @if ($bid->developer->ratings_received_avg_nilai)
                                 <span class="muted">★
                                     {{ number_format($bid->developer->ratings_received_avg_nilai, 1) }}</span>
+                            @endif
+                            @if ($bid->is_winner)
+                                <span class="badge win">Pemenang</span>
                             @endif
                         </td>
                         <td>@rupiah($bid->harga)</td>
