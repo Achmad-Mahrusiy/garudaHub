@@ -24,7 +24,7 @@ return new class extends Migration
         });
 
         // Schema Builder belum punya CHECK constraint, jadi ditulis dengan SQL biasa.
-        if (in_array(DB::getDriverName(), ['mysql', 'mariadb'], true)) {
+        if (in_array(DB::getDriverName(), ['mysql', 'mariadb', 'pgsql'], true)) {
             DB::statement('ALTER TABLE projects ADD CONSTRAINT chk_projects_budget CHECK (budget_max >= budget_min)');
         }
     }

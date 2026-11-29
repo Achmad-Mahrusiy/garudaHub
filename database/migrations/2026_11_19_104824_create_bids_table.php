@@ -24,7 +24,7 @@ return new class extends Migration
             $table->index('developer_id');
         });
 
-        if (in_array(DB::getDriverName(), ['mysql', 'mariadb'], true)) {
+        if (in_array(DB::getDriverName(), ['mysql', 'mariadb', 'pgsql'], true)) {
             DB::statement('ALTER TABLE bids ADD CONSTRAINT chk_bids_nilai CHECK (harga > 0 AND durasi > 0)');
         }
     }
